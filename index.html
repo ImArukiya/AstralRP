@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ASTRAL ROLEPLAY</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ff;--card:#fff;--ink:#1c1438;--mute:#645d7d;--pur:#6b35ee;--deep:#35167f;--yel:#ffd12e;--dark:#1b1922;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Barlow,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:10}
+h1,h2,h3,.num{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;line-height:.95;text-transform:uppercase}
+h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:20px}h3{font-size:1.7rem}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,100% - 32px);margin:auto}
+section{padding-top:72px}
+.btn{display:inline-block;border:0;border-radius:10px;background:var(--pur);color:#fff;padding:11px 20px;font:800 1.1rem 'Barlow Condensed',sans-serif;text-transform:uppercase;cursor:pointer;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.yel{background:var(--yel);color:var(--ink)}
+:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:#fff;box-shadow:0 2px 14px #35167f14}
+header .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.logo{font:800 1.6rem 'Barlow Condensed',sans-serif;color:var(--pur);margin-right:auto}
+nav{display:flex;gap:18px;align-items:center;font-weight:600;font-size:.93rem}
+nav button{background:none;border:0;font:inherit;color:inherit;cursor:pointer}
+select{border:1px solid #ddd6f7;border-radius:8px;padding:6px;background:#fff}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1fbf65;margin-right:5px}
+#burger{display:none}
+.art{position:relative;overflow:hidden;background:linear-gradient(#4a23b0,#c46ad8 75%,#ffb36b);background-size:cover;background-position:center;isolation:isolate}
+.art::after{content:"";position:absolute;inset:45% 0 0;z-index:-1;background:#2a1466;clip-path:polygon(0 55%,7% 55%,7% 25%,13% 25%,13% 60%,22% 60%,22% 10%,28% 10%,28% 48%,39% 48%,39% 30%,46% 30%,46% 65%,58% 65%,58% 18%,63% 5%,68% 18%,68% 52%,80% 52%,80% 28%,90% 28%,90% 58%,100% 58%,100% 100%,0 100%)}
+.has::after,.has>i{display:none}.hero::after,.hero>i,.video::after,.video>i,.big::after,.big>i,.soc::after,.soc>i{display:none!important}
+.art>i{position:absolute;bottom:0;width:var(--w);height:var(--h);left:var(--x);background:var(--c,#160a3a);border-radius:45% 45% 0 0}
+.art>i::before{content:"";position:absolute;width:48%;aspect-ratio:1;border-radius:50%;background:inherit;left:26%;bottom:96%}
+.hero{min-height:600px;display:flex;align-items:center;color:#fff}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#160a3aee,#160a3a66 60%,#160a3a22 100%);z-index:-1}
+.hero h1{font-size:clamp(3rem,8vw,6.4rem);max-width:11ch;margin-bottom:16px}
+.hero p{max-width:44ch;margin-bottom:24px;font-size:1.15rem}
+.hero .wrap>*{animation:in .8s both}.hero p{animation-delay:.15s!important}.hero .btn{animation-delay:.3s!important}
+@keyframes in{from{opacity:0;translate:0 24px}}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--m,260px)),1fr))}
+.card{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 8px 24px #35167f12}
+#servers{--m:190px;margin-top:-44px;position:relative;z-index:2}
+.srv{border:2px solid transparent;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:.2s;border-radius:16px;overflow:hidden}
+.srv:hover{transform:translateY(-4px)}.srv[aria-pressed=true]{border-color:var(--pur)}
+.flag{display:block;width:34px;height:23px;border-radius:4px;box-shadow:0 0 0 1px #0002;margin-bottom:8px}
+.bar{height:5px;background:#e9e3ff;border-radius:9px;margin-top:8px}.bar b{display:block;height:100%;background:var(--pur);border-radius:9px}
+#connect{margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid var(--pur);border-radius:16px;padding:16px 20px;background:linear-gradient(135deg,#f4f1ff,#ede8ff)}
+.video{min-height:400px;border-radius:22px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:28px;position:relative}.video::before{content:"";position:absolute;inset:0;border-radius:22px;background:linear-gradient(to bottom,#160a3acc 0%,#160a3a44 60%,transparent 100%);pointer-events:none;z-index:0}.video>*{position:relative;z-index:1}
+.play{align-self:center;width:88px;height:88px;border-radius:50%;border:0;background:#fff;color:var(--pur);font-size:2rem;cursor:pointer;transition:scale .2s}.play:hover{scale:1.1}
+.shot{height:200px;border:0;border-radius:14px;cursor:zoom-in;transition:transform .35s,box-shadow .35s;color:#fff;font:700 .8rem "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:flex-end;padding:14px;isolation:isolate;position:relative;background-size:cover;background-position:center;box-shadow:0 4px 16px #0003}.shot::after{display:none!important}.shot::before{content:"";position:absolute;inset:0;border-radius:14px;background:linear-gradient(to top,#000c 0%,transparent 55%);pointer-events:none}.shot span{position:relative;z-index:1}.shot:hover{transform:scale(1.04) translateY(-3px);box-shadow:0 12px 32px #0005}
+.shot:hover{transform:scale(1.04)}.step:nth-child(2){background:#5524cc}.step:nth-child(3){background:var(--deep)}
+.num{font-size:4.5rem;color:var(--yel)}.step p{margin:8px 0 16px}.step .btn{margin:0 6px 6px 0}
+.lot{display:block;height:400px;margin-top:24px;background:linear-gradient(160deg,#0d0720 0%,#1a0d3a 50%,#0d0720 100%);border-radius:24px;overflow:visible;position:relative;padding:0;z-index:2}.lot::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 55% at 50% 100%,#6b35ee44,transparent);pointer-events:none;z-index:0;border-radius:24px}
+.car-img{display:block;width:100%;height:auto;position:absolute;bottom:0;left:0;object-fit:contain;filter:drop-shadow(0 8px 32px #00000099);pointer-events:none;user-select:none;-webkit-user-drag:none}
+.split{display:grid;gap:16px;grid-template-columns:1fr 1.15fr}
+.feat{border-radius:18px;overflow:hidden;cursor:pointer;transition:transform .35s,box-shadow .35s;box-shadow:0 4px 20px #35167f18;background:var(--card);display:flex;flex-direction:column;padding:0}.feat:hover{transform:translateY(-6px);box-shadow:0 16px 40px #35167f28}.feat .art{width:100%;height:220px;flex:none;border-radius:0;position:relative;background-size:cover;background-position:center}.feat .art::after{display:none!important}.feat .art::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,#000a 100%);z-index:1}.feat .art>i{display:none!important}.feat-body{padding:18px 20px 22px;flex:1;display:flex;flex-direction:column;gap:6px}.feat-body h3{font-size:1.1rem;color:var(--ink);margin:0;line-height:1.1}.feat-body p{font-size:.88rem;color:var(--mute);line-height:1.5;margin:0}
+.big{min-height:420px;border-radius:22px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:32px;position:relative;background-size:cover;background-position:center}.big::after{display:none!important}.big::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000d 0%,#0004 50%,transparent 100%);border-radius:22px;z-index:0}.big>i{display:none!important}.big h3{font-size:1.8rem;margin-bottom:8px;position:relative;z-index:1}.big p{opacity:.9;max-width:34ch;position:relative;z-index:1}
+.promo{background:var(--deep);min-height:320px;border-radius:22px;color:#fff;padding:52px 48px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px}
+.promo h2{margin-bottom:0;font-size:clamp(1.8rem,4vw,3rem);line-height:1;word-break:break-word}.promo p{font-size:1.1rem;max-width:46ch;opacity:.9}.promo .art{position:absolute;inset:0 0 0 45%;z-index:0;border-radius:0 22px 22px 0}.promo .art::after{display:none!important}.promo .art>i{display:none!important}.promo .art::before{content:"";position:absolute;inset:0;background:linear-gradient(to right,var(--deep) 0%,transparent 50%);z-index:1;pointer-events:none}
+.soc{color:#fff;min-height:210px;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;grid-column:span 2;transition:transform .2s;position:relative;background-size:cover;background-position:center}.soc::after{display:none!important}.soc::before{content:"";position:absolute;inset:0;border-radius:18px;background:linear-gradient(to top,#000c 0%,#0004 60%,transparent 100%);pointer-events:none}.soc>*{position:relative;z-index:1}
+.soc:hover{transform:translateY(-5px)}.soc.sm{grid-column:span 1}
+#social{grid-template-columns:repeat(2,1fr)}
+footer{background:var(--dark);color:#9992b0;margin-top:80px;padding:72px 0 36px;font-size:.9rem;position:relative;overflow:hidden}
+.footer-bg-logo{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(1100px,110%);opacity:.055;pointer-events:none;user-select:none;filter:grayscale(1);z-index:0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:56px}
+.footer-brand p{margin-top:14px;max-width:28ch;line-height:1.6;color:#7a7290}
+.footer-brand .logo-img{width:120px;opacity:.9}
+.footer-col h4{font:800 .75rem 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.12em;color:#fff;margin-bottom:16px}
+.footer-col a,.footer-col button{display:block;background:none;border:0;font:inherit;color:#9992b0;cursor:pointer;padding:5px 0;text-decoration:none;transition:color .2s}
+.footer-col a:hover,.footer-col button:hover{color:#fff}
+.footer-social{display:flex;gap:12px;margin-top:4px}
+.footer-social a{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:#ffffff12;color:#fff;font-size:1rem;text-decoration:none;transition:background .2s,transform .2s}
+.footer-social a:hover{background:var(--pur);transform:translateY(-2px)}
+.footer-bottom{border-top:1px solid #ffffff0f;padding-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-bottom p{color:#4e4866;font-size:.8rem}
+@media(max-width:920px){.footer-grid{grid-template-columns:1fr 1fr;gap:32px}}
+@media(max-width:560px){.footer-grid{grid-template-columns:1fr}}
+dialog{margin:auto;border:0;border-radius:18px;padding:24px;width:min(560px,92vw)}dialog::backdrop{background:#12082ecc}dialog .shot{height:300px;width:100%;margin-bottom:12px}
+.rv{opacity:0;translate:0 26px;transition:opacity .6s,translate .6s}.rv.on{opacity:1;translate:0}.path-title{color:var(--ink);transition:color .3s}.path-sub{color:var(--mute);transition:color .3s}.path-title.lit{color:#fff;text-shadow:0 2px 16px #0009}.path-sub.lit{color:rgba(255,255,255,.9);text-shadow:0 1px 10px #0009}
+@media(max-width:920px){#burger{display:block}nav{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:18px;box-shadow:0 12px 20px #0002}nav.open{display:flex}.split{grid-template-columns:1fr}.promo .art{opacity:.3;inset:0}}
+@media(max-width:560px){.soc.sm,.soc{grid-column:span 2}header .btn.cta{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top"><img style="width: 8rem;"src="assets/logo.png"></a>
+  <select id="lang" aria-label="Language"><option value="fi">FI</option><option value="en">EN</option></select>
+  <nav id="nav" aria-label="Main">
+    <a href="#start" data-t="how">How to start playing</a>
+    <button data-open="forum" data-t="forum">Forum</button>
+    <button data-open="support" data-t="support">Technical support</button>
+    <span><span class="dot"></span><b class="total">0</b> <span data-t="online">online</span></span>
+  </nav>
+  <a class="btn cta" href="#servers" data-t="cta">Start playing</a>
+  <button class="btn" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+</div></header>
+<main id="top">
+<div class="art hero" data-img="hero">
+  <div class="wrap">
+    <h1 data-t="title">ASTRAL ROLEPLAY</h1>
+    <p data-t="sub">Suomalainen GTA 5 FiveM roolipeliserveri. Rakenna elämääsi, jätä jälkesi.</p>
+    <a class="btn yel" href="#servers" data-t="cta">Start playing</a>
+  </div>
+</div>
+<div class="wrap">
+  <div id="servers" class="grid" aria-label="Servers"></div>
+  <div id="connect" class="card" aria-live="polite"></div>
+
+  <section class="rv">
+    <div class="art video" data-img="about">
+      <h2 data-t="about">About us</h2><button class="play" data-open="trailer" aria-label="Play trailer">&#9658;</button><span data-t="trailerSpan">Trailer, 2:14</span>
+    </div>
+    <div id="gallery" class="grid" style="--m:210px;margin-top:16px"></div>
+  </section>
+
+  <section id="start" class="rv">
+    <h2 data-t="startH">How to start playing</h2>
+    <div class="grid" id="steps"></div>
+  </section>
+
+  <section class="rv" style="text-align:center">
+    <h2 data-t="carBanner" style="margin-bottom:8px;position:relative;z-index:10;color:#fff;text-shadow:0 0 6px #000c,0 2px 18px #000a,0 0 2px #0008" class="path-title">Choose your path in life</h2>
+    <p style="margin-bottom:20px;position:relative;z-index:10;color:#fff;text-shadow:0 0 5px #000c,0 1px 12px #000a,0 0 2px #0008" class="path-sub" data-t="carSub">Will you be a Criminal living on the edge, a Citizen building a life, a Businessman running the city, or a Police officer keeping the peace? Your choice shapes everything.</p>
+    <div class="lot">
+      <img src="assets/Business-Citizen.png" alt="Business Citizen" class="car-img">
+    </div>
+  </section>
+
+  <section class="rv">
+    <h2 data-t="lifeH">Life in the city</h2>
+    <div class="split">
+      <div id="features" class="grid" style="--m:260px"></div>
+      <div class="art big" data-img="fleet"><h3 data-t="fleetH">Hundreds of rides</h3><p data-t="fleetSub">Tune it, insure it and park it in your own garage.</p></div>
+    </div>
+  </section>
+
+  <section class="rv">
+    <div class="art promo" style="background:var(--deep)"><div class="art" data-img="promo"></div>
+      <h2 data-t="promoH">We are looking for content creators</h2><p data-t="promoSub">Join our team and earn through your content. Apply now and grow with us.</p>
+      <a class="btn yel" href="https://discord.com/" target="_blank" rel="noopener" data-t="promoBtn">Apply on Discord &#8599;</a>
+    </div>
+  </section>
+
+  <section class="rv"><h2 data-t="communityH">Join the community</h2><div id="social" class="grid"></div></section>
+</div>
+</main>
+<footer><img src="assets/logo.png" alt="" class="footer-bg-logo" aria-hidden="true"><div class="wrap">
+  <img src="assets/logo2.png" alt="" class="footer-bg-logo" aria-hidden="true">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="assets/logo2.png" alt="Astral RP" class="footer-logo-img" style="width:110px;opacity:.9">
+      <p data-t="footerDesc">Astral RP — Suomalainen GTA V FiveM roolipeliyhteisö.</p>
+      <div class="footer-social" style="margin-top:20px">
+        <a href="https://discord.com/" target="_blank" rel="noopener" title="Discord">&#9741;</a>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener" title="YouTube">&#9654;</a>
+        <a href="https://www.tiktok.com/" target="_blank" rel="noopener" title="TikTok">&#9835;</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" title="Instagram">&#9671;</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4 data-t="footerColNav">Navigation</h4>
+      <a href="#servers" data-t="cta">Start playing</a>
+      <a href="#start" data-t="how">How to start</a>
+      <a href="#start" data-t="lifeH">Life in the city</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-t="footerColCommunity">Community</h4>
+      <a href="https://discord.com/" target="_blank" rel="noopener">Discord &#8599;</a>
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube &#8599;</a>
+      <a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok &#8599;</a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram &#8599;</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-t="footerColSupport">Support</h4>
+      <a href="mailto:support@example.com">support@example.com</a>
+      <button data-open="support" data-t="support">Technical support</button>
+      <button data-open="privacy" data-t="privacyBtn">Privacy policy</button>
+      <button data-open="cookies" data-t="cookiesBtn">Cookie policy</button>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p data-t="footerLegal">Not affiliated with or endorsed by Rockstar Games, Take-Two Interactive or Cfx.re. All trademarks belong to their owners.</p>
+    <p>&#169; 2026 Astral RP</p>
+  </div>
+</div></footer>
+<dialog id="dlg" aria-labelledby="dt"><h3 id="dt"></h3><div id="db" style="margin:12px 0"></div><form method="dialog"><button class="btn" data-t="close">Close</button></form></dialog>
+<script>
+const IMG={hero:'assets/Tori.jpg',about:'assets/jutuskelukuulustelunulkopuolella.jpg',fleet:'assets/Businessman.jpg',promo:'assets/Kodittomuus.jpg',f0:'assets/Poliisi.png',f1:'assets/Raksa.jpg',f2:'assets/Huumeet.jpg',f3:'assets/Baari.jpg'};
+const SERVERS=[['Helsinki',0,'linear-gradient(#0000 38%,#003580 0 62%,#0000 0),linear-gradient(90deg,#fff 28%,#003580 0 45%,#fff 0)']];
+const CAP=64;
+
+const T={
+  en:{
+    how:'How to start playing',forum:'Forum',support:'Technical support',cta:'Start playing',
+    title:'Astral RP — GTA 5 Roleplay Server',
+    sub:'The Finnish GTA 5 FiveM roleplay server. Build your life, make your mark.',
+    carBanner:'Choose your path in life',
+    carSub:'Will you be a Criminal living on the edge, a Citizen building a life, a Businessman running the city, or a Police officer keeping the peace? Your choice shapes everything.',
+    about:'About us',trailerSpan:'Trailer, 2:14',startH:'How to start playing',
+    lifeH:'Life in the city',fleetH:'Your ride, your identity',
+    fleetSub:'Own, tune and insure your vehicle. Park it in your personal garage.',
+    promoH:'We are looking for content creators',promoSub:'Join our team and earn through your content. Apply now and grow with us.',promoBtn:'Apply on Discord \u2197',
+    communityH:'Join the community',online:'online',
+    footerDesc:'Astral RP — A Finnish GTA V FiveM roleplay community.',
+    privacyBtn:'Privacy policy',cookiesBtn:'Cookie policy',
+    footerLegal:'Not affiliated with or endorsed by Rockstar Games, Take-Two Interactive or Cfx.re. All trademarks belong to their owners.',
+    close:'Close',footerColNav:'Navigation',footerColCommunity:'Community',footerColSupport:'Support',
+    connectSel:()=>`<span><b>Astral RP</b> selected. In FiveM, search "Astral RP" and connect.</span><a class="btn" href="#start">How to join</a>`,
+    gallery:['Interrogation room','Night arrest','Traffic stop','Hostage situation','Street stop','City life','Tactical unit','Criminal scene'],
+    steps:[
+      ['Get GTA V','You need a legitimate copy of Grand Theft Auto V for PC. Install the Legacy edition, update it and launch it once.',null,null],
+      ['Download FiveM','FiveM is free. Choose the standard download, which is the one for GTA V Legacy.','Download FiveM &#8599;','FiveM website &#8599;'],
+      ['Join our server','Run FiveM.exe, open the server list, search "Astral" and press Connect.','More detailed',null]
+    ],
+    features:[
+      ['Join the police force','Patrol the streets, respond to calls and maintain order.'],
+      ['Work construction','Take on building jobs and earn your living the honest way.'],
+      ['Run a drug operation','Grow, produce and distribute in the city\u2019s criminal underworld.'],
+      ['Own a business','Buy premises, hire staff and build your empire.']
+    ],
+    social:[
+      ['YouTube','48K subscribers','Trailers and highlights.','#c4182b','youtube.com'],
+      ['Discord','32K members','Applications, news and voice chat.','#4752c4','discord.com'],
+      ['TikTok','21K followers','Short city moments.','#15131c','tiktok.com',1],
+      ['Instagram','12K followers','Screenshots from players.','#b52a78','instagram.com',1]
+    ],
+    pages:{
+      forum:['Forum','The forum is opening soon. Until then, news and applications are on Discord.'],
+      support:['Technical support','Email support@example.com with your FiveM name, server and a screenshot of the error.'],
+      trailer:['Trailer','The server trailer is coming soon.'],
+      guide:['Detailed setup','<ol><li>Install GTA V Legacy and update it.</li><li>Launch the game once, then close it.</li><li>Download FiveM from fivem.net and run it.</li><li>If asked, point it to your GTA V Legacy folder.</li><li>Search "Astral", connect and create your character.</li></ol>'],
+      privacy:['Privacy policy','Placeholder. Describe what player data you collect, why, how long you keep it and how to request deletion.'],
+      cookies:['Cookie policy','Placeholder. List any cookies or analytics this site uses.']
+    }
+  },
+  fi:{
+    how:'Kuinka aloittaa pelaaminen',forum:'Foorumi',support:'Tekninen tuki',cta:'Aloita pelaaminen',
+    title:'Astral RP \u2014 GTA 5 Roolipeliserveri',
+    sub:'El\u00e4 kaupungissa, jota sen pelaajat hallitsevat: ota ty\u00f6, perusta yritys tai liity ryhmittym\u00e4\u00e4n.',
+    carBanner:'Valitse el\u00e4m\u00e4npolkusi',
+    carSub:'Oletko Rikollinen, joka el\u00e4\u00e4 vaaran partaalla, Kansalainen, joka rakentaa el\u00e4m\u00e4\u00e4, Liikemies, joka hallitsee kaupunkia, vai Poliisi, joka yll\u00e4pit\u00e4\u00e4 j\u00e4rjestyst\u00e4? Valintasi m\u00e4\u00e4ritt\u00e4\u00e4 kaiken.',
+    about:'Meist\u00e4',trailerSpan:'Traileri, 2:14',startH:'Kuinka aloittaa pelaaminen',
+    lifeH:'El\u00e4m\u00e4 kaupungissa',fleetH:'Auto on osa sinua',
+    fleetSub:'Omista, s\u00e4\u00e4d\u00e4 ja vakuuta ajoneuvosi. Park\u00e4 se omaan autotalliisi.',
+    promoH:'Etsimme sis\u00e4ll\u00f6ntuottajia',promoSub:'Liity tiimiimme ja ansaitse sis\u00e4ll\u00f6lläsi. Hae nyt ja kasva kanssamme.',promoBtn:'Hae Discordissa \u2197',
+    communityH:'Liity yhteis\u00f6\u00f6n',online:'verkossa',
+    footerDesc:'Astral RP \u2014 Suomalainen GTA V FiveM roolipeliyhteis\u00f6.',
+    privacyBtn:'Tietosuojakäytäntö',cookiesBtn:'Evästekäytäntö',
+    footerLegal:'Ei yhteydessä Rockstar Gamesiin, Take-Two Interactiveen tai Cfx.re:hen eikä näiden hyväksymä. Kaikki tavaramerkit kuuluvat omistajiensa.',
+    close:'Sulje',footerColNav:'Navigointi',footerColCommunity:'Yhteis\u00f6',footerColSupport:'Tuki',
+    connectSel:()=>`<span><b>Astral RP</b> valittu. FiveMiss\u00e4 hae "Astral RP" ja yhdist\u00e4.</span><a class="btn" href="#start">Kuinka liitty\u00e4</a>`,
+    gallery:['Kuulustelutilanne','Y\u00f6pid\u00e4tys','Liikennevalvonta','Panttivanki','Katuvalvonta','Kaupunkiel\u00e4m\u00e4\u00e4','Taktinen yksikk\u00f6','Rikoskohtaus'],
+    steps:[
+      ['Hanki GTA V','Tarvitset laillisen kopion Grand Theft Auto V:st\u00e4 PC:lle. Asenna Legacy-versio, p\u00e4ivit\u00e4 se ja k\u00e4ynnist\u00e4 se kerran.',null,null],
+      ['Lataa FiveM','FiveM on ilmainen. Valitse normaali lataus, joka on tarkoitettu GTA V Legacylle.','Lataa FiveM &#8599;','FiveM-sivusto &#8599;'],
+      ['Liity palvelimelle','K\u00e4ynnist\u00e4 FiveM.exe, avaa palvelinlista, hae "Astral" ja paina Yhdist\u00e4.','Yksityiskohtaisemmin',null]
+    ],
+    features:[
+      ['Liity poliisiin','Partiointi kaduilla, h\u00e4lytysteht\u00e4viin vastaaminen ja j\u00e4rjestyksen yll\u00e4pit\u00e4minen.'],
+      ['Tee rakennust\u00f6it\u00e4','Ota rakennusty\u00f6keikkoja ja tienaa rehellisesti.'],
+      ['Py\u00f6rit\u00e4 huumebisnest\u00e4','Kasvata, valmista ja jakele kaupungin rikollisessa alamaailmassa.'],
+      ['Omista yritys','Osta tilat, palkkaa henkil\u00f6kuntaa ja rakenna imperiumisi.']
+    ],
+    social:[
+      ['YouTube','48\u202f000 tilaajaa','Trailereita ja kohokohdat.','#c4182b','youtube.com'],
+      ['Discord','32\u202f000 j\u00e4sent\u00e4','Hakemukset, uutiset ja puhechat.','#4752c4','discord.com'],
+      ['TikTok','21\u202f000 seuraajaa','Lyhyit\u00e4 kaupunkihetkiä.','#15131c','tiktok.com',1],
+      ['Instagram','12\u202f000 seuraajaa','Pelaajien kuvakaappauksia.','#b52a78','instagram.com',1]
+    ],
+    pages:{
+      forum:['Foorumi','Foorumi avautuu pian. Siihen asti uutiset ja hakemukset l\u00f6ytyv\u00e4t Discordista.'],
+      support:['Tekninen tuki','L\u00e4het\u00e4 s\u00e4hk\u00f6postia osoitteeseen support@example.com FiveM-nimelläsi, palvelimella ja kuvakaappauksella virheest\u00e4.'],
+      trailer:['Traileri','Palvelimen traileri tulee pian.'],
+      guide:['Yksityiskohtainen opas','<ol><li>Asenna GTA V Legacy ja p\u00e4ivit\u00e4 se.</li><li>K\u00e4ynnist\u00e4 peli kerran, sitten sulje se.</li><li>Lataa FiveM osoitteesta fivem.net ja k\u00e4ynnist\u00e4 se.</li><li>Jos pyydet\u00e4\u00e4n, osoita se GTA V Legacy -kansioon.</li><li>Hae "Astral", yhdist\u00e4 ja luo hahmosi.</li></ol>'],
+      privacy:['Tietosuojakäytäntö','Paikkamerkki. Kuvaile mit\u00e4 pelaajatietoja ker\u00e4\u00e4t, miksi, kuinka kauan s\u00e4ilytetään ja miten pyyt\u00e4\u00e4 poistamista.'],
+      cookies:['Evästekäytäntö','Paikkamerkki. Luettele kaikki t\u00e4ll\u00e4 sivustolla k\u00e4ytetyt ev\u00e4steet tai analytiikka.']
+    }
+  }
+};
+
+let lang='fi';
+function t(key){return T[lang][key]??T.en[key]}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function show(title,html){$('#dt').textContent=title;$('#db').innerHTML=html;$('#dlg').showModal()}
+
+function renderAll(){
+  // Servers
+  $('#servers').innerHTML=SERVERS.map(([n,p,f],i)=>`<button class="card srv" aria-pressed="false" data-i="${i}"><span class="flag" style="background:${f}" aria-hidden="true"></span><h3>${n}</h3><span class="dot"></span>${t('online')}, <b data-n="${p}">0</b> / <b class="server-cap">${CAP}</b><div class="bar"><b style="width:${p/CAP*100}%"></b></div></button>`).join('');
+  $('#servers').onclick=e=>{const b=e.target.closest('.srv');if(b)pick(+b.dataset.i)};
+  pick(0);
+
+  // Gallery
+  const galleryImgs=['assets/kuulustelu.jpg','assets/pidätys.jpg','assets/Tapaturma.jpg','assets/Panttivanki.jpg','assets/Torikokous.jpg','assets/Naispyörä.jpg','assets/VatiKarhu.jpg','assets/Nöyryytys.jpg'];
+  $('#gallery').innerHTML=t('gallery').map((gt,i)=>`<button class="shot" style="background-image:url(${galleryImgs[i]})"><span>${gt}</span></button>`).join('');
+
+  // Steps
+  const stepColors=['background:var(--pur)','background:#5524cc','background:var(--deep)'];
+  $('#steps').innerHTML=t('steps').map(([title,desc,btn1,btn2],i)=>{
+    const b1=btn1?`<a class="btn yel" href="https://fivem.net/" target="_blank" rel="noopener">${btn1}</a>`:'';
+    const b2=btn2?`<a class="btn" href="https://fivem.net/" target="_blank" rel="noopener">${btn2}</a>`:'';
+    const b3=(!btn1&&!btn2)?'':(i===2?`<button class="btn yel" data-open="guide">${btn1}</button>`:'');
+    const btns=i===0?'':(i===1?b1+b2:b3);
+    return `<article class="card step" style="${stepColors[i]};color:#fff"><div class="num">0${i+1}</div><h3>${title}</h3><p>${desc}</p>${btns}</article>`;
+  }).join('');
+
+  // Features
+  const featImgs=['assets/Poliisi.png','assets/Raksa.jpg','assets/Huumeet.jpg','assets/Baari.jpg'];
+  $('#features').innerHTML=t('features').map(([ft,fd],i)=>`<article class="feat"><div class="art" style="background-image:url(${featImgs[i]})"></div><div class="feat-body"><h3>${ft}</h3><p>${fd}</p></div></article>`).join('');
+
+  // Social
+  $('#social').innerHTML=t('social').map(([n,c,d,col,u,s])=>`<a class="art soc ${s?'sm':''}" style="background:${col}" href="https://www.${u}/" target="_blank" rel="noopener" data-img="${n}"><h3>${n} &#8599;</h3><b>${c}</b><span>${d}</span></a>`).join('');
+
+  // data-t elements
+  $$('[data-t]').forEach(el=>{ const v=t(el.dataset.t); if(v&&typeof v==='string') el.innerHTML=v; });
+
+  // Re-attach img backgrounds
+  $$('[data-img]').forEach(el=>{const u=IMG[el.dataset.img];if(u){el.style.backgroundImage=`url("${u}")`;el.classList.add('has')}});
+}
+
+function pick(i){
+  $$('.srv').forEach((b,j)=>b.setAttribute('aria-pressed',i==j));
+  $('#connect').innerHTML=t('connectSel')();
+}
+
+$('#gallery').addEventListener('click',e=>{const b=e.target.closest('.shot');if(b)show(b.textContent,b.outerHTML)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)show(...t('pages')[b.dataset.open])});
+
+
+
+const menu=o=>{$('#nav').classList.toggle('open',o);$('#burger').setAttribute('aria-expanded',o)};
+$('#burger').onclick=()=>menu(!$('#nav').classList.contains('open'));
+$('#nav').onclick=e=>{if(e.target.closest('a,button'))menu(false)};
+
+$('#lang').onchange=e=>{lang=e.target.value;document.documentElement.lang=lang;renderAll();
+// White text when over opaque image pixels
+(function(){
+  const img=document.querySelector(".car-img");
+  const title=document.querySelector(".path-title");
+  const sub=document.querySelector(".path-sub");
+  if(!img||!title) return;
+  let canvas,ctx,iw,ih;
+  function buildCanvas(){
+    canvas=document.createElement("canvas");
+    iw=img.naturalWidth;ih=img.naturalHeight;
+    canvas.width=iw;canvas.height=ih;
+    ctx=canvas.getContext("2d");
+    ctx.drawImage(img,0,0);
+  }
+  function isOpaqueAt(px,py){
+    if(!ctx) return false;
+    const ir=img.getBoundingClientRect();
+    const scaleX=iw/ir.width, scaleY=ih/ir.height;
+    const ix=Math.round((px-ir.left)*scaleX);
+    const iy=Math.round((py-ir.top)*scaleY);
+    if(ix<0||iy<0||ix>=iw||iy>=ih) return false;
+    try{return ctx.getImageData(ix,iy,1,1).data[3]>30;}catch(e){return false;}
+  }
+  function check(){
+    if(!ctx) return;
+    const tr=title.getBoundingClientRect();
+    const pr=sub.getBoundingClientRect();
+    // Sample several points across the middle of each element
+    function anyOpaque(r){
+      const y=r.top+r.height/2;
+      for(let f=0.1;f<=0.9;f+=0.1){
+        if(isOpaqueAt(r.left+r.width*f,y)) return true;
+      }
+      return false;
+    }
+    title.classList.toggle("lit",anyOpaque(tr));
+    sub.classList.toggle("lit",anyOpaque(pr));
+  }
+  if(img.complete&&img.naturalWidth) buildCanvas(),setTimeout(check,50);
+  else img.addEventListener("load",()=>{buildCanvas();setTimeout(check,50);});
+  window.addEventListener("scroll",check,{passive:true});
+  window.addEventListener("resize",()=>{buildCanvas();check();});
+})();};
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function count(el,to){const t0=performance.now();(function f(t){const k=calm?1:Math.min((t-t0)/1200,1);el.textContent=Math.round(to*k);if(k<1)requestAnimationFrame(f)})(t0)}
+
+renderAll();
+// White text when over opaque image pixels
+(function(){
+  const img=document.querySelector(".car-img");
+  const title=document.querySelector(".path-title");
+  const sub=document.querySelector(".path-sub");
+  if(!img||!title) return;
+  let canvas,ctx,iw,ih;
+  function buildCanvas(){
+    canvas=document.createElement("canvas");
+    iw=img.naturalWidth;ih=img.naturalHeight;
+    canvas.width=iw;canvas.height=ih;
+    ctx=canvas.getContext("2d");
+    ctx.drawImage(img,0,0);
+  }
+  function isOpaqueAt(px,py){
+    if(!ctx) return false;
+    const ir=img.getBoundingClientRect();
+    const scaleX=iw/ir.width, scaleY=ih/ir.height;
+    const ix=Math.round((px-ir.left)*scaleX);
+    const iy=Math.round((py-ir.top)*scaleY);
+    if(ix<0||iy<0||ix>=iw||iy>=ih) return false;
+    try{return ctx.getImageData(ix,iy,1,1).data[3]>30;}catch(e){return false;}
+  }
+  function check(){
+    if(!ctx) return;
+    const tr=title.getBoundingClientRect();
+    const pr=sub.getBoundingClientRect();
+    // Sample several points across the middle of each element
+    function anyOpaque(r){
+      const y=r.top+r.height/2;
+      for(let f=0.1;f<=0.9;f+=0.1){
+        if(isOpaqueAt(r.left+r.width*f,y)) return true;
+      }
+      return false;
+    }
+    title.classList.toggle("lit",anyOpaque(tr));
+    sub.classList.toggle("lit",anyOpaque(pr));
+  }
+  if(img.complete&&img.naturalWidth) buildCanvas(),setTimeout(check,50);
+  else img.addEventListener("load",()=>{buildCanvas();setTimeout(check,50);});
+  window.addEventListener("scroll",check,{passive:true});
+  window.addEventListener("resize",()=>{buildCanvas();check();});
+})();
+// Live player count from the same-origin Cloudflare Pages Function.
+(function fetchPlayers(){
+  function applyCount(players,max){
+    $$('[data-n]').forEach(e=>count(e,players));
+    $$('.total').forEach(e=>count(e,players));
+    $$('.server-cap').forEach(e=>e.textContent=max);
+    $$('.bar b').forEach(b=>b.style.width=Math.min(players/max*100,100)+'%');
+    $$('.dot').forEach(d=>d.style.background=players>0?'#1fbf65':'#888');
+  }
+  async function update(){
+    try{
+      const response=await fetch('/api/player-count',{cache:'no-store'});
+      if(!response.ok)throw new Error(`Player-count endpoint returned ${response.status}`);
+      const {players,maxClients}=await response.json();
+      if(!Number.isInteger(players)||players<0||!Number.isInteger(maxClients)||maxClients<1){
+        throw new Error('Player-count endpoint returned invalid data');
+      }
+      applyCount(players,maxClients);
+    }catch(error){
+      console.error('Unable to update the FiveM player count:',error);
+      $$('[data-n],.total').forEach(e=>e.textContent='—');
+      $$('.dot').forEach(d=>d.style.background='#888');
+    }finally{
+      setTimeout(update,60000);
+    }
+  }
+  update();
+})();
+if(!calm){
+  const io=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}));
+  $$('section.rv').forEach(s=>io.observe(s));
+  addEventListener('scroll',()=>{if(scrollY<700)$('.hero').style.backgroundPosition=`center ${scrollY*.35}px`;$$('.hero>i').forEach(i=>i.style.translate=`0 ${Math.min(scrollY,700)*.12}px`)},{passive:true});
+}else $$('.rv').forEach(s=>s.classList.add('on'));
+</script>
+</body>
+</html>
