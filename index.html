@@ -30,7 +30,7 @@ select{border:1px solid #ddd6f7;border-radius:8px;padding:6px;background:#fff}
 #burger{display:none}
 .art{position:relative;overflow:hidden;background:linear-gradient(#4a23b0,#c46ad8 75%,#ffb36b);background-size:cover;background-position:center;isolation:isolate}
 .art::after{content:"";position:absolute;inset:45% 0 0;z-index:-1;background:#2a1466;clip-path:polygon(0 55%,7% 55%,7% 25%,13% 25%,13% 60%,22% 60%,22% 10%,28% 10%,28% 48%,39% 48%,39% 30%,46% 30%,46% 65%,58% 65%,58% 18%,63% 5%,68% 18%,68% 52%,80% 52%,80% 28%,90% 28%,90% 58%,100% 58%,100% 100%,0 100%)}
-.has::after,.has>i{display:none}.hero::after,.hero>i,.video::after,.video>i,.big::after,.big>i,.soc::after,.soc>i{display:none!important}
+.has::after,.has>i{display:none}.hero::after,.hero>i,.about-image::after,.about-image>i,.big::after,.big>i,.soc::after,.soc>i{display:none!important}
 .art>i{position:absolute;bottom:0;width:var(--w);height:var(--h);left:var(--x);background:var(--c,#160a3a);border-radius:45% 45% 0 0}
 .art>i::before{content:"";position:absolute;width:48%;aspect-ratio:1;border-radius:50%;background:inherit;left:26%;bottom:96%}
 .hero{min-height:600px;display:flex;align-items:center;color:#fff}
@@ -47,8 +47,7 @@ select{border:1px solid #ddd6f7;border-radius:8px;padding:6px;background:#fff}
 .flag{display:block;width:34px;height:23px;border-radius:4px;box-shadow:0 0 0 1px #0002;margin-bottom:8px}
 .bar{height:5px;background:#e9e3ff;border-radius:9px;margin-top:8px}.bar b{display:block;height:100%;background:var(--pur);border-radius:9px}
 #connect{margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid var(--pur);border-radius:16px;padding:16px 20px;background:linear-gradient(135deg,#f4f1ff,#ede8ff)}
-.video{min-height:400px;border-radius:22px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:28px;position:relative}.video::before{content:"";position:absolute;inset:0;border-radius:22px;background:linear-gradient(to bottom,#160a3acc 0%,#160a3a44 60%,transparent 100%);pointer-events:none;z-index:0}.video>*{position:relative;z-index:1}
-.play{align-self:center;width:88px;height:88px;border-radius:50%;border:0;background:#fff;color:var(--pur);font-size:2rem;cursor:pointer;transition:scale .2s}.play:hover{scale:1.1}
+.about-image{min-height:400px;border-radius:22px;color:#fff;display:flex;align-items:flex-start;padding:28px;position:relative}.about-image::before{content:"";position:absolute;inset:0;border-radius:22px;background:linear-gradient(to bottom,#160a3acc 0%,#160a3a44 60%,transparent 100%);pointer-events:none;z-index:0}.about-image>*{position:relative;z-index:1}
 .shot{height:200px;border:0;border-radius:14px;cursor:zoom-in;transition:transform .35s,box-shadow .35s;color:#fff;font:700 .8rem "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:flex-end;padding:14px;isolation:isolate;position:relative;background-size:cover;background-position:center;box-shadow:0 4px 16px #0003}.shot::after{display:none!important}.shot::before{content:"";position:absolute;inset:0;border-radius:14px;background:linear-gradient(to top,#000c 0%,transparent 55%);pointer-events:none}.shot span{position:relative;z-index:1}.shot:hover{transform:scale(1.04) translateY(-3px);box-shadow:0 12px 32px #0005}
 .shot:hover{transform:scale(1.04)}.step:nth-child(2){background:#5524cc}.step:nth-child(3){background:var(--deep)}
 #steps .step:nth-child(5){grid-column:1/-1;min-height:300px;padding:36px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left}
@@ -114,8 +113,8 @@ dialog{margin:auto;border:0;border-radius:18px;padding:24px;width:min(560px,92vw
   <div id="connect" class="card" aria-live="polite"></div>
 
   <section class="rv">
-    <div class="art video" data-img="about">
-      <h2 data-t="about">About us</h2><button class="play" data-open="trailer" aria-label="Play trailer">&#9658;</button><span data-t="trailerSpan">Trailer, 2:14</span>
+    <div class="art about-image" data-img="about">
+      <h2 data-t="about">About us</h2>
     </div>
     <div id="gallery" class="grid" style="--m:210px;margin-top:16px"></div>
   </section>
@@ -212,7 +211,7 @@ const T={
     sub:'The Finnish GTA 5 FiveM roleplay server. Build your life, make your mark.',
     carBanner:'Choose your path in life',
     carSub:'Will you be a Criminal living on the edge, a Citizen building a life, a Businessman running the city, or a Police officer keeping the peace? Your choice shapes everything.',
-    about:'About us',trailerSpan:'Trailer, 2:14',startH:'How to start playing',
+    about:'About us',startH:'How to start playing',
     lifeH:'Life in the city',fleetH:'Your ride, your identity',
     fleetSub:'Own, tune and insure your vehicle. Park it in your personal garage.',
     promoH:'We are looking for content creators',promoSub:'Join our team and earn through your content. Apply now and grow with us.',promoBtn:'Apply on Discord \u2197',
@@ -245,7 +244,6 @@ const T={
     pages:{
       forum:['Forum','The forum is opening soon. Until then, news and applications are on Discord.'],
       support:['Technical support','Email support@example.com with your FiveM name, server and a screenshot of the error.'],
-      trailer:['Trailer','The server trailer is coming soon.'],
       guide:['Detailed setup','<ol><li>Install GTA V Legacy and update it.</li><li>Launch the game once, then close it.</li><li>Download FiveM from fivem.net and run it.</li><li>If asked, point it to your GTA V Legacy folder.</li><li>After whitelist approval, search "Astral", connect and create your character.</li></ol>'],
       privacy:['Privacy policy','Placeholder. Describe what player data you collect, why, how long you keep it and how to request deletion.'],
       cookies:['Cookie policy','Placeholder. List any cookies or analytics this site uses.']
@@ -257,7 +255,7 @@ const T={
     sub:'El\u00e4 kaupungissa, jota sen pelaajat hallitsevat: ota ty\u00f6, perusta yritys tai liity ryhmittym\u00e4\u00e4n.',
     carBanner:'Valitse el\u00e4m\u00e4npolkusi',
     carSub:'Oletko Rikollinen, joka el\u00e4\u00e4 vaaran partaalla, Kansalainen, joka rakentaa el\u00e4m\u00e4\u00e4, Liikemies, joka hallitsee kaupunkia, vai Poliisi, joka yll\u00e4pit\u00e4\u00e4 j\u00e4rjestyst\u00e4? Valintasi m\u00e4\u00e4ritt\u00e4\u00e4 kaiken.',
-    about:'Meist\u00e4',trailerSpan:'Traileri, 2:14',startH:'Kuinka aloittaa pelaaminen',
+    about:'Meist\u00e4',startH:'Kuinka aloittaa pelaaminen',
     lifeH:'El\u00e4m\u00e4 kaupungissa',fleetH:'Auto on osa sinua',
     fleetSub:'Omista, s\u00e4\u00e4d\u00e4 ja vakuuta ajoneuvosi. Park\u00e4 se omaan autotalliisi.',
     promoH:'Etsimme sis\u00e4ll\u00f6ntuottajia',promoSub:'Liity tiimiimme ja ansaitse sis\u00e4ll\u00f6lläsi. Hae nyt ja kasva kanssamme.',promoBtn:'Hae Discordissa \u2197',
@@ -290,7 +288,6 @@ const T={
     pages:{
       forum:['Foorumi','Foorumi avautuu pian. Siihen asti uutiset ja hakemukset l\u00f6ytyv\u00e4t Discordista.'],
       support:['Tekninen tuki','L\u00e4het\u00e4 s\u00e4hk\u00f6postia osoitteeseen support@example.com FiveM-nimelläsi, palvelimella ja kuvakaappauksella virheest\u00e4.'],
-      trailer:['Traileri','Palvelimen traileri tulee pian.'],
       guide:['Yksityiskohtainen opas','<ol><li>Asenna GTA V Legacy ja p\u00e4ivit\u00e4 se.</li><li>K\u00e4ynnist\u00e4 peli kerran, sitten sulje se.</li><li>Lataa FiveM osoitteesta fivem.net ja k\u00e4ynnist\u00e4 se.</li><li>Jos pyydet\u00e4\u00e4n, osoita se GTA V Legacy -kansioon.</li><li>Kun whitelist-hakemuksesi on hyv\u00e4ksytty, hae "Astral", yhdist\u00e4 ja luo hahmosi.</li></ol>'],
       privacy:['Tietosuojakäytäntö','Paikkamerkki. Kuvaile mit\u00e4 pelaajatietoja ker\u00e4\u00e4t, miksi, kuinka kauan s\u00e4ilytetään ja miten pyyt\u00e4\u00e4 poistamista.'],
       cookies:['Evästekäytäntö','Paikkamerkki. Luettele kaikki t\u00e4ll\u00e4 sivustolla k\u00e4ytetyt ev\u00e4steet tai analytiikka.']
