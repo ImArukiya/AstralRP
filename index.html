@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ASTRAL ROLEPLAY</title>
-<link rel="shortcut icon" href="assets/astral.ico" type="image/x-icon">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f4f1ff;--card:#fff;--ink:#1c1438;--mute:#645d7d;--pur:#6b35ee;--deep:#35167f;--yel:#ffd12e;--dark:#1b1922;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -52,6 +51,7 @@ select{border:1px solid #ddd6f7;border-radius:8px;padding:6px;background:#fff}
 .play{align-self:center;width:88px;height:88px;border-radius:50%;border:0;background:#fff;color:var(--pur);font-size:2rem;cursor:pointer;transition:scale .2s}.play:hover{scale:1.1}
 .shot{height:200px;border:0;border-radius:14px;cursor:zoom-in;transition:transform .35s,box-shadow .35s;color:#fff;font:700 .8rem "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:flex-end;padding:14px;isolation:isolate;position:relative;background-size:cover;background-position:center;box-shadow:0 4px 16px #0003}.shot::after{display:none!important}.shot::before{content:"";position:absolute;inset:0;border-radius:14px;background:linear-gradient(to top,#000c 0%,transparent 55%);pointer-events:none}.shot span{position:relative;z-index:1}.shot:hover{transform:scale(1.04) translateY(-3px);box-shadow:0 12px 32px #0005}
 .shot:hover{transform:scale(1.04)}.step:nth-child(2){background:#5524cc}.step:nth-child(3){background:var(--deep)}
+#steps .step:nth-child(5){grid-column:1/-1;min-height:300px;padding:36px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left}
 .num{font-size:4.5rem;color:var(--yel)}.step p{margin:8px 0 16px}.step .btn{margin:0 6px 6px 0}
 .lot{display:block;height:400px;margin-top:24px;background:linear-gradient(160deg,#0d0720 0%,#1a0d3a 50%,#0d0720 100%);border-radius:24px;overflow:visible;position:relative;padding:0;z-index:2}.lot::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 55% at 50% 100%,#6b35ee44,transparent);pointer-events:none;z-index:0;border-radius:24px}
 .car-img{display:block;width:100%;height:auto;position:absolute;bottom:0;left:0;object-fit:contain;filter:drop-shadow(0 8px 32px #00000099);pointer-events:none;user-select:none;-webkit-user-drag:none}
@@ -59,10 +59,13 @@ select{border:1px solid #ddd6f7;border-radius:8px;padding:6px;background:#fff}
 .feat{border-radius:18px;overflow:hidden;cursor:pointer;transition:transform .35s,box-shadow .35s;box-shadow:0 4px 20px #35167f18;background:var(--card);display:flex;flex-direction:column;padding:0}.feat:hover{transform:translateY(-6px);box-shadow:0 16px 40px #35167f28}.feat .art{width:100%;height:220px;flex:none;border-radius:0;position:relative;background-size:cover;background-position:center}.feat .art::after{display:none!important}.feat .art::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,#000a 100%);z-index:1}.feat .art>i{display:none!important}.feat-body{padding:18px 20px 22px;flex:1;display:flex;flex-direction:column;gap:6px}.feat-body h3{font-size:1.1rem;color:var(--ink);margin:0;line-height:1.1}.feat-body p{font-size:.88rem;color:var(--mute);line-height:1.5;margin:0}
 .big{min-height:420px;border-radius:22px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:32px;position:relative;background-size:cover;background-position:center}.big::after{display:none!important}.big::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000d 0%,#0004 50%,transparent 100%);border-radius:22px;z-index:0}.big>i{display:none!important}.big h3{font-size:1.8rem;margin-bottom:8px;position:relative;z-index:1}.big p{opacity:.9;max-width:34ch;position:relative;z-index:1}
 .promo{background:var(--deep);min-height:320px;border-radius:22px;color:#fff;padding:52px 48px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px}
-.promo h2{width:100%;min-width:0;max-width:20ch;margin-bottom:0;font-size:clamp(1.8rem,4vw,3rem);line-height:1;overflow-wrap:anywhere}.promo p{font-size:1.1rem;max-width:46ch;opacity:.9}.promo .art{position:absolute;inset:0 0 0 45%;z-index:0;border-radius:0 22px 22px 0}.promo .art::after{display:none!important}.promo .art>i{display:none!important}.promo .art::before{content:"";position:absolute;inset:0;background:linear-gradient(to right,var(--deep) 0%,transparent 50%);z-index:1;pointer-events:none}
+.promo h2{margin-bottom:0;font-size:clamp(1.8rem,4vw,3rem);line-height:1;word-break:break-word}.promo p{font-size:1.1rem;max-width:46ch;opacity:.9}.promo .art{position:absolute;inset:0 0 0 45%;z-index:0;border-radius:0 22px 22px 0}.promo .art::after{display:none!important}.promo .art>i{display:none!important}.promo .art::before{content:"";position:absolute;inset:0;background:linear-gradient(to right,var(--deep) 0%,transparent 50%);z-index:1;pointer-events:none}
 .soc{color:#fff;min-height:210px;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;grid-column:span 2;transition:transform .2s;position:relative;background-size:cover;background-position:center}.soc::after{display:none!important}.soc::before{content:"";position:absolute;inset:0;z-index:0;border-radius:18px;background:linear-gradient(to top,#000c 0%,#0004 60%,transparent 100%);pointer-events:none}.soc>*{position:relative;z-index:1}.soc .soc-icon{position:absolute;top:18px;right:20px;width:82px;height:82px;opacity:.35;z-index:1;pointer-events:none}.soc>h3,.soc>b,.soc>span{z-index:2}
 .soc:hover{transform:translateY(-5px)}.soc.sm{grid-column:span 1}
 #social{grid-template-columns:repeat(2,1fr)}
+.social-section{position:relative}
+.social-content{filter:blur(5px);pointer-events:none;user-select:none}
+.social-notice{position:absolute;top:50%;left:50%;translate:-50% -50%;width:180px;aspect-ratio:1;background:#000;color:#fff;display:grid;place-items:center;padding:16px;text-align:center;text-transform:uppercase;font-weight:800;z-index:2}
 footer{background:var(--dark);color:#9992b0;margin-top:80px;padding:72px 0 36px;font-size:.9rem;position:relative;overflow:hidden}
 .footer-bg-logo{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(1100px,110%);opacity:.055;pointer-events:none;user-select:none;filter:grayscale(1);z-index:0}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:56px}
@@ -72,8 +75,7 @@ footer{background:var(--dark);color:#9992b0;margin-top:80px;padding:72px 0 36px;
 .footer-col a,.footer-col button{display:block;background:none;border:0;font:inherit;color:#9992b0;cursor:pointer;padding:5px 0;text-decoration:none;transition:color .2s}
 .footer-col a:hover,.footer-col button:hover{color:#fff}
 .footer-social{display:flex;gap:12px;margin-top:4px}
-.footer-social a{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:#ffffff12;color:#fff;text-decoration:none;transition:background .2s,transform .2s}
-.footer-social svg{display:block;width:20px;height:20px;fill:currentColor}
+.footer-social a{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:#ffffff12;color:#fff;font-size:1rem;text-decoration:none;transition:background .2s,transform .2s}
 .footer-social a:hover{background:var(--pur);transform:translateY(-2px)}
 .footer-bottom{border-top:1px solid #ffffff0f;padding-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 .footer-bottom p{color:#4e4866;font-size:.8rem}
@@ -142,11 +144,14 @@ dialog{margin:auto;border:0;border-radius:18px;padding:24px;width:min(560px,92vw
   <section class="rv">
     <div class="art promo" style="background:var(--deep)"><div class="art" data-img="promo"></div>
       <h2 data-t="promoH">We are looking for content creators</h2><p data-t="promoSub">Join our team and earn through your content. Apply now and grow with us.</p>
-      <a class="btn yel" href="https://discord.com/" target="_blank" rel="noopener" data-t="promoBtn">Apply on Discord &#8599;</a>
+      <a class="btn yel" href="https://discord.gg/FtJXTdTREf" target="_blank" rel="noopener" data-t="promoBtn">Apply on Discord &#8599;</a>
     </div>
   </section>
 
-  <section class="rv"><h2 data-t="communityH">Join the community</h2><div id="social" class="grid"></div></section>
+  <section class="rv social-section">
+    <div class="social-content"><h2 data-t="communityH">Join the community</h2><div id="social" class="grid"></div></div>
+    <div class="social-notice">Doesn't exist yet</div>
+  </section>
 </div>
 </main>
 <footer><img src="assets/logo.png" alt="" class="footer-bg-logo" aria-hidden="true"><div class="wrap">
@@ -156,10 +161,10 @@ dialog{margin:auto;border:0;border-radius:18px;padding:24px;width:min(560px,92vw
       <img src="assets/logo2.png" alt="Astral RP" class="footer-logo-img" style="width:110px;opacity:.9">
       <p data-t="footerDesc">Astral RP — Suomalainen GTA V FiveM roolipeliyhteisö.</p>
       <div class="footer-social" style="margin-top:20px">
-        <a href="https://discord.com/" target="_blank" rel="noopener" title="Discord" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 5.1A19 19 0 0 0 15 3.7l-.6 1.2a17.5 17.5 0 0 0-4.8 0L9 3.7a19 19 0 0 0-4.7 1.4C1.3 9.5.5 13.8.9 18a19 19 0 0 0 5.8 3l1.2-2a12 12 0 0 1-1.9-.9l.5-.4a13.6 13.6 0 0 0 10.9 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a19 19 0 0 0 5.8-3c.5-4.9-.8-9.1-3.3-12.9ZM8.8 14.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg></a>
-        <a href="https://www.youtube.com/" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg></a>
-        <a href="https://www.tiktok.com/" target="_blank" rel="noopener" title="TikTok" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 7.2a7.3 7.3 0 0 1-4.4-1.5v8.2a6.1 6.1 0 1 1-5.3-6.1v3.4a2.8 2.8 0 1 0 2 2.7V2h3.3a7.3 7.3 0 0 0 4.4 2.1v3.1Z"/></svg></a>
-        <a href="https://www.instagram.com/" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17.8" cy="6.5" r="1.3"/></svg></a>
+        <a href="https://discord.gg/FtJXTdTREf" target="_blank" rel="noopener" title="Discord">&#9741;</a>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener" title="YouTube">&#9654;</a>
+        <a href="https://www.tiktok.com/" target="_blank" rel="noopener" title="TikTok">&#9835;</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" title="Instagram">&#9671;</a>
       </div>
     </div>
     <div class="footer-col">
@@ -170,7 +175,7 @@ dialog{margin:auto;border:0;border-radius:18px;padding:24px;width:min(560px,92vw
     </div>
     <div class="footer-col">
       <h4 data-t="footerColCommunity">Community</h4>
-      <a href="https://discord.com/" target="_blank" rel="noopener">Discord &#8599;</a>
+      <a href="https://discord.gg/FtJXTdTREf" target="_blank" rel="noopener">Discord &#8599;</a>
       <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube &#8599;</a>
       <a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok &#8599;</a>
       <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram &#8599;</a>
@@ -221,7 +226,9 @@ const T={
     steps:[
       ['Get GTA V','You need a legitimate copy of Grand Theft Auto V for PC. Install the Legacy edition, update it and launch it once.',null,null],
       ['Download FiveM','FiveM is free. Choose the standard download, which is the one for GTA V Legacy.','Download FiveM &#8599;','FiveM website &#8599;'],
-      ['Join our server','Run FiveM.exe, open the server list, search "Astral" and press Connect.','More detailed',null]
+      ['Join Discord','Join the Astral RP Discord to continue with your whitelist application.','Join Discord &#8599;',null],
+      ['Apply for whitelist','Submit your whitelist application in Discord and wait for approval.',null,null],
+      ['Join our server','Once your whitelist application is approved, launch FiveM and open the server list. Search for "Astral", select Astral RP and press Connect. When you get in, create your character and read the server rules before starting your roleplay.','More detailed',null]
     ],
     features:[
       ['Join the police force','Patrol the streets, respond to calls and maintain order.'],
@@ -231,7 +238,7 @@ const T={
     ],
     social:[
       ['YouTube','48K subscribers','Trailers and highlights.','#c4182b','youtube.com'],
-      ['Discord','32K members','Applications, news and voice chat.','#4752c4','discord.com'],
+      ['Discord','32K members','Applications, news and voice chat.','#4752c4','https://discord.gg/FtJXTdTREf'],
       ['TikTok','21K followers','Short city moments.','#15131c','tiktok.com',1],
       ['Instagram','12K followers','Screenshots from players.','#b52a78','instagram.com',1]
     ],
@@ -239,7 +246,7 @@ const T={
       forum:['Forum','The forum is opening soon. Until then, news and applications are on Discord.'],
       support:['Technical support','Email support@example.com with your FiveM name, server and a screenshot of the error.'],
       trailer:['Trailer','The server trailer is coming soon.'],
-      guide:['Detailed setup','<ol><li>Install GTA V Legacy and update it.</li><li>Launch the game once, then close it.</li><li>Download FiveM from fivem.net and run it.</li><li>If asked, point it to your GTA V Legacy folder.</li><li>Search "Astral", connect and create your character.</li></ol>'],
+      guide:['Detailed setup','<ol><li>Install GTA V Legacy and update it.</li><li>Launch the game once, then close it.</li><li>Download FiveM from fivem.net and run it.</li><li>If asked, point it to your GTA V Legacy folder.</li><li>After whitelist approval, search "Astral", connect and create your character.</li></ol>'],
       privacy:['Privacy policy','Placeholder. Describe what player data you collect, why, how long you keep it and how to request deletion.'],
       cookies:['Cookie policy','Placeholder. List any cookies or analytics this site uses.']
     }
@@ -264,7 +271,9 @@ const T={
     steps:[
       ['Hanki GTA V','Tarvitset laillisen kopion Grand Theft Auto V:st\u00e4 PC:lle. Asenna Legacy-versio, p\u00e4ivit\u00e4 se ja k\u00e4ynnist\u00e4 se kerran.',null,null],
       ['Lataa FiveM','FiveM on ilmainen. Valitse normaali lataus, joka on tarkoitettu GTA V Legacylle.','Lataa FiveM &#8599;','FiveM-sivusto &#8599;'],
-      ['Liity palvelimelle','K\u00e4ynnist\u00e4 FiveM.exe, avaa palvelinlista, hae "Astral" ja paina Yhdist\u00e4.','Yksityiskohtaisemmin',null]
+      ['Liity Discordiin','Jatka whitelist-hakemusta liittym\u00e4ll\u00e4 Astral RP:n Discordiin.','Liity Discordiin &#8599;',null],
+      ['Hae whitelist-oikeutta','L\u00e4het\u00e4 whitelist-hakemus Discordissa ja odota hyv\u00e4ksynt\u00e4\u00e4.',null,null],
+      ['Liity palvelimelle','Kun whitelist-hakemuksesi on hyv\u00e4ksytty, k\u00e4ynnist\u00e4 FiveM ja avaa palvelinlista. Hae listasta "Astral", valitse Astral RP ja paina Yhdist\u00e4. Kun p\u00e4\u00e4set palvelimelle, luo hahmosi ja tutustu palvelimen s\u00e4\u00e4nt\u00f6ihin ennen roolipelin aloittamista.','Yksityiskohtaisemmin',null]
     ],
     features:[
       ['Liity poliisiin','Partiointi kaduilla, h\u00e4lytysteht\u00e4viin vastaaminen ja j\u00e4rjestyksen yll\u00e4pit\u00e4minen.'],
@@ -274,7 +283,7 @@ const T={
     ],
     social:[
       ['YouTube','48\u202f000 tilaajaa','Trailereita ja kohokohdat.','#c4182b','youtube.com'],
-      ['Discord','32\u202f000 j\u00e4sent\u00e4','Hakemukset, uutiset ja puhechat.','#4752c4','discord.com'],
+      ['Discord','32\u202f000 j\u00e4sent\u00e4','Hakemukset, uutiset ja puhechat.','#4752c4','https://discord.gg/FtJXTdTREf'],
       ['TikTok','21\u202f000 seuraajaa','Lyhyit\u00e4 kaupunkihetkiä.','#15131c','tiktok.com',1],
       ['Instagram','12\u202f000 seuraajaa','Pelaajien kuvakaappauksia.','#b52a78','instagram.com',1]
     ],
@@ -282,7 +291,7 @@ const T={
       forum:['Foorumi','Foorumi avautuu pian. Siihen asti uutiset ja hakemukset l\u00f6ytyv\u00e4t Discordista.'],
       support:['Tekninen tuki','L\u00e4het\u00e4 s\u00e4hk\u00f6postia osoitteeseen support@example.com FiveM-nimelläsi, palvelimella ja kuvakaappauksella virheest\u00e4.'],
       trailer:['Traileri','Palvelimen traileri tulee pian.'],
-      guide:['Yksityiskohtainen opas','<ol><li>Asenna GTA V Legacy ja p\u00e4ivit\u00e4 se.</li><li>K\u00e4ynnist\u00e4 peli kerran, sitten sulje se.</li><li>Lataa FiveM osoitteesta fivem.net ja k\u00e4ynnist\u00e4 se.</li><li>Jos pyydet\u00e4\u00e4n, osoita se GTA V Legacy -kansioon.</li><li>Hae "Astral", yhdist\u00e4 ja luo hahmosi.</li></ol>'],
+      guide:['Yksityiskohtainen opas','<ol><li>Asenna GTA V Legacy ja p\u00e4ivit\u00e4 se.</li><li>K\u00e4ynnist\u00e4 peli kerran, sitten sulje se.</li><li>Lataa FiveM osoitteesta fivem.net ja k\u00e4ynnist\u00e4 se.</li><li>Jos pyydet\u00e4\u00e4n, osoita se GTA V Legacy -kansioon.</li><li>Kun whitelist-hakemuksesi on hyv\u00e4ksytty, hae "Astral", yhdist\u00e4 ja luo hahmosi.</li></ol>'],
       privacy:['Tietosuojakäytäntö','Paikkamerkki. Kuvaile mit\u00e4 pelaajatietoja ker\u00e4\u00e4t, miksi, kuinka kauan s\u00e4ilytetään ja miten pyyt\u00e4\u00e4 poistamista.'],
       cookies:['Evästekäytäntö','Paikkamerkki. Luettele kaikki t\u00e4ll\u00e4 sivustolla k\u00e4ytetyt ev\u00e4steet tai analytiikka.']
     }
@@ -305,12 +314,13 @@ function renderAll(){
   $('#gallery').innerHTML=t('gallery').map((gt,i)=>`<button class="shot" style="background-image:url(${galleryImgs[i]})"><span>${gt}</span></button>`).join('');
 
   // Steps
-  const stepColors=['background:var(--pur)','background:#5524cc','background:var(--deep)'];
+  const stepColors=['background:var(--pur)','background:#5524cc','background:#4752c4','background:var(--deep)','background:#35167f'];
   $('#steps').innerHTML=t('steps').map(([title,desc,btn1,btn2],i)=>{
     const b1=btn1?`<a class="btn yel" href="https://fivem.net/" target="_blank" rel="noopener">${btn1}</a>`:'';
     const b2=btn2?`<a class="btn" href="https://fivem.net/" target="_blank" rel="noopener">${btn2}</a>`:'';
-    const b3=(!btn1&&!btn2)?'':(i===2?`<button class="btn yel" data-open="guide">${btn1}</button>`:'');
-    const btns=i===0?'':(i===1?b1+b2:b3);
+    const b3=i===4?`<button class="btn yel" data-open="guide">${btn1}</button>`:'';
+    const b4=i===2&&btn1?`<a class="btn yel" href="https://discord.gg/FtJXTdTREf" target="_blank" rel="noopener">${btn1}</a>`:'';
+    const btns=i===1?b1+b2:(i===2?b4:b3);
     return `<article class="card step" style="${stepColors[i]};color:#fff"><div class="num">0${i+1}</div><h3>${title}</h3><p>${desc}</p>${btns}</article>`;
   }).join('');
 
@@ -319,7 +329,10 @@ function renderAll(){
   $('#features').innerHTML=t('features').map(([ft,fd],i)=>`<article class="feat"><div class="art" style="background-image:url(${featImgs[i]})"></div><div class="feat-body"><h3>${ft}</h3><p>${fd}</p></div></article>`).join('');
 
   // Social
-  $('#social').innerHTML=t('social').map(([n,c,d,col,u,s])=>`<a class="art soc ${s?'sm':''}" style="background:${col}" href="https://www.${u}/" target="_blank" rel="noopener" data-img="${n}">${SOCIAL_ICONS[n]}<h3>${n} &#8599;</h3><b>${c}</b><span>${d}</span></a>`).join('');
+  $('#social').innerHTML=t('social').map(([n,c,d,col,u,s])=>{
+    const href=u.startsWith('https://')?u:`https://www.${u}/`;
+    return `<a class="art soc ${s?'sm':''}" style="background:${col}" href="${href}" target="_blank" rel="noopener" data-img="${n}">${SOCIAL_ICONS[n]}<h3>${n} &#8599;</h3><b>${c}</b><span>${d}</span></a>`;
+  }).join('');
 
   // data-t elements
   $$('[data-t]').forEach(el=>{ const v=t(el.dataset.t); if(v&&typeof v==='string') el.innerHTML=v; });
